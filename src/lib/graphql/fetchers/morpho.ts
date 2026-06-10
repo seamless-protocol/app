@@ -11,8 +11,7 @@ const MorphoMarketStateSchema = z.object({
 })
 
 const MorphoMarketDataSchema = z.object({
-  uniqueKey: z.string(),
-  id: z.string(),
+  marketId: z.string(),
   collateralAsset: z.object({
     address: z.string(),
     name: z.string(),
@@ -21,14 +20,14 @@ const MorphoMarketDataSchema = z.object({
 })
 
 const MorphoResponseSchema = z.object({
-  marketByUniqueKey: MorphoMarketDataSchema.nullable().optional(),
+  marketById: MorphoMarketDataSchema.nullable().optional(),
 })
 
 /**
  * Fetches Morpho market borrow rate data using GraphQL
  */
 export async function fetchMorphoMarketBorrowRate(
-  uniqueKey: string,
+  marketId: string,
   chainId: number = 8453, // Default to Base
 ): Promise<z.infer<typeof MorphoResponseSchema>> {
   const MORPHO_GRAPHQL_ENDPOINT = 'https://api.morpho.org/graphql'
@@ -40,7 +39,7 @@ export async function fetchMorphoMarketBorrowRate(
     },
     body: JSON.stringify({
       query: MORPHO_MARKET_BORROW_RATE_QUERY,
-      variables: { uniqueKey, chainId },
+      variables: { marketId, chainId },
     }),
   })
 
@@ -65,7 +64,7 @@ export async function fetchMorphoMarketBorrowRate(
       // Log validation error with response snippet for debugging
       const responseSnippet = JSON.stringify(result.data).slice(0, 500)
       logger.error('Morpho API response validation failed', {
-        uniqueKey,
+        marketId,
         chainId,
         validationErrors: error.issues,
         responseSnippet,

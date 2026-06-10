@@ -53,9 +53,8 @@ describe('MorphoBorrowApyProvider', () => {
       }
 
       const mockGraphQLResponse = {
-        marketByUniqueKey: {
-          uniqueKey: mockMarketId,
-          id: 'market-id-123',
+        marketById: {
+          marketId: mockMarketId,
           collateralAsset: {
             address: '0x1234567890123456789012345678901234567890',
             name: 'WETH',
@@ -180,7 +179,7 @@ describe('MorphoBorrowApyProvider', () => {
       }
 
       const mockGraphQLResponse = {
-        marketByUniqueKey: null,
+        marketById: null,
       }
 
       mockGetLeverageManagerAddress.mockReturnValue(mockManagerAddress)
@@ -188,7 +187,7 @@ describe('MorphoBorrowApyProvider', () => {
       mockFetchMorphoMarketBorrowRate.mockResolvedValue(mockGraphQLResponse)
 
       await expect(provider.fetchBorrowApy(tokenAddress, chainId, mockConfig)).rejects.toThrow(
-        'No market data found for unique key: 0xabcdef1234567890abcdef1234567890abcdef12',
+        'No market data found for market ID: 0xabcdef1234567890abcdef1234567890abcdef12',
       )
     })
 
@@ -240,9 +239,8 @@ describe('MorphoBorrowApyProvider', () => {
       }
 
       const mockGraphQLResponse = {
-        marketByUniqueKey: {
-          uniqueKey: mockMarketId,
-          id: 'market-id-123',
+        marketById: {
+          marketId: mockMarketId,
           collateralAsset: {
             address: '0x1234567890123456789012345678901234567890',
             name: 'WETH',
@@ -280,9 +278,8 @@ describe('MorphoBorrowApyProvider', () => {
       }
 
       const mockGraphQLResponse = {
-        marketByUniqueKey: {
-          uniqueKey: mockMarketId,
-          id: 'market-id-123',
+        marketById: {
+          marketId: mockMarketId,
           collateralAsset: {
             address: '0x1234567890123456789012345678901234567890',
             name: 'WETH',
@@ -320,9 +317,8 @@ describe('MorphoBorrowApyProvider', () => {
       }
 
       const mockGraphQLResponse = {
-        marketByUniqueKey: {
-          uniqueKey: mockMarketId,
-          id: 'market-id-123',
+        marketById: {
+          marketId: mockMarketId,
           collateralAsset: {
             address: '0x1234567890123456789012345678901234567890',
             name: 'WETH',
@@ -356,9 +352,8 @@ describe('MorphoBorrowApyProvider', () => {
       }
 
       const mockGraphQLResponse = {
-        marketByUniqueKey: {
-          uniqueKey: mockMarketId,
-          id: 'market-id-123',
+        marketById: {
+          marketId: mockMarketId,
           collateralAsset: {
             address: '0x1234567890123456789012345678901234567890',
             name: 'WETH',
@@ -392,9 +387,8 @@ describe('MorphoBorrowApyProvider', () => {
       }
 
       const mockGraphQLResponse = {
-        marketByUniqueKey: {
-          uniqueKey: mockMarketId,
-          id: 'market-id-123',
+        marketById: {
+          marketId: mockMarketId,
           collateralAsset: {
             address: '0x1234567890123456789012345678901234567890',
             name: 'WETH',
@@ -428,9 +422,8 @@ describe('MorphoBorrowApyProvider', () => {
       }
 
       const mockGraphQLResponse = {
-        marketByUniqueKey: {
-          uniqueKey: mockMarketId,
-          id: 'market-id-123',
+        marketById: {
+          marketId: mockMarketId,
           collateralAsset: {
             address: '0x1234567890123456789012345678901234567890',
             name: 'WETH',

@@ -3,8 +3,7 @@
  */
 
 export interface MorphoMarketData {
-  uniqueKey: string
-  id: string
+  marketId: string
   collateralAsset: {
     address: string
     name: string
@@ -16,5 +15,5 @@ export interface MorphoMarketData {
 }
 
 export interface MorphoMarketBorrowRateResponse {
-  marketByUniqueKey?: MorphoMarketData | null
+  marketById?: MorphoMarketData | null
 }
