@@ -89,14 +89,14 @@ export class MorphoBorrowApyProvider implements BorrowApyFetcher {
       // Fetch market ID using the lending adapter
       const marketId = await fetchMorphoMarketId(tokenAddress, chainId, config)
 
-      // Fetch market data from Morpho using GraphQL with uniqueKey (marketId from contract)
+      // Fetch market data from Morpho using GraphQL with marketId from contract
       const response = await fetchMorphoMarketBorrowRate(marketId, chainId)
 
-      if (!response.marketByUniqueKey) {
-        throw new Error(`No market data found for unique key: ${marketId}`)
+      if (!response.marketById) {
+        throw new Error(`No market data found for market ID: ${marketId}`)
       }
 
-      const marketData = response.marketByUniqueKey
+      const marketData = response.marketById
 
       // Use 24-hour average borrow APY for current rates
       // Note: Zod validation in fetcher ensures this is number | null

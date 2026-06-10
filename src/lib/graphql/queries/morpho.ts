@@ -1,8 +1,7 @@
 export const MORPHO_MARKET_BORROW_RATE_QUERY = `
-  query MorphoMarketBorrowRate($uniqueKey: String!, $chainId: Int!) {
-    marketByUniqueKey(uniqueKey: $uniqueKey, chainId: $chainId) {
-      uniqueKey
-      id
+  query MorphoMarketBorrowRate($marketId: String!, $chainId: Int!) {
+    marketById(marketId: $marketId, chainId: $chainId) {
+      marketId
       collateralAsset {
         address
         name
